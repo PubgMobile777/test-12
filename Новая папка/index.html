@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOX TOURNAMENT — 128 TEAMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-title">TOURNAMENTS</div>
+      <div class="brand-sub">NOX &bull; 128 TEAMS</div>
+    </div>
+    <div class="topbar-actions">
+      <span id="statusBadge" class="status-badge offline">
+        <span class="dot"></span>
+        <span id="statusText">OFFLINE</span>
+      </span>
+      <button id="adminOpenBtn" class="icon-btn" title="Admin panel" aria-label="Admin panel">
+        &#9881;
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Card -->
+    <section class="hero-card">
+      <div class="hero-header">
+        <div>
+          <h1>Registration open</h1>
+          <p class="hero-desc">128 ta jamoalik setka. Joylar navbat bilan avtomatik to‘ldiriladi.</p>
+        </div>
+        <span class="open-pill">&#8987; OPEN</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="progressLabel" class="progress-label">0 / 128</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">BRACKET</div>
+          <div class="stat-emoji">&#127942;</div>
+          <div class="stat-value">128</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">TEAMS</div>
+          <div class="stat-emoji">&#128101;</div>
+          <div id="statTeams" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">PLAYERS</div>
+          <div class="stat-emoji">&#128526;</div>
+          <div id="statPlayers" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">TEAM SIZE</div>
+          <div class="stat-emoji">&#127386;</div>
+          <div class="stat-value">3V3</div>
+        </div>
+      </div>
+
+      <button id="registerOpenBtn" class="primary-btn">
+        RO‘YXATDAN O‘TISH
+      </button>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="slots">128 Slots</button>
+      <button class="tab-btn" data-tab="solo">Solo Pool</button>
+      <button class="tab-btn" data-tab="bracket">Bracket</button>
+    </nav>
+
+    <!-- Search & Filter Bar -->
+    <div id="controlsBar" class="controls-bar">
+      <input
+        id="searchInput"
+        type="text"
+        class="search-input"
+        placeholder="Jamoa, #raqam yoki o‘yinchi qidirish..."
+      />
+      <select id="filterSelect" class="filter-select">
+        <option value="all">Hammasi (128)</option>
+        <option value="taken">Band qilingan</option>
+        <option value="free">Bo‘sh joylar</option>
+      </select>
+    </div>
+
+    <!-- Tab Panels -->
+    <section id="tab-slots" class="tab-panel active">
+      <div id="slotsList" class="list-stack"></div>
+    </section>
+
+    <section id="tab-solo" class="tab-panel">
+      <div id="soloList" class="list-stack"></div>
+    </section>
+
+    <section id="tab-bracket" class="tab-panel">
+      <div id="bracketWrap" class="bracket-wrap"></div>
+    </section>
+  </main>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="registerModal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Turnirga ro‘yxatdan o‘tish</h2>
+        <button class="close-btn" data-close="registerModal">&times;</button>
+      </div>
+
+      <div class="mode-switch">
+        <button id="modeTeamBtn" class="mode-btn active" type="button">Jamoa (3v3)</button>
+        <button id="modeSoloBtn" class="mode-btn" type="button">Solo o‘yinchi</button>
+      </div>
+
+      <form id="registerForm" class="form-stack">
+        <div id="teamFields">
+          <label class="field">
+            <span>Jamoa nomi</span>
+            <input id="teamName" type="text" placeholder="Masalan: NOX Legends" />
+          </label>
+          <label class="field">
+            <span>Kapitan niki</span>
+            <input id="captainNick" type="text" placeholder="Kapitan niki" />
+          </label>
+          <label class="field">
+            <span>2-o‘yinchi niki</span>
+            <input id="player2Nick" type="text" placeholder="2-o‘yinchi" />
+          </label>
+          <label class="field">
+            <span>3-o‘yinchi niki</span>
+            <input id="player3Nick" type="text" placeholder="3-o‘yinchi" />
+          </label>
+        </div>
+
+        <div id="soloFields" class="hidden">
+          <label class="field">
+            <span>O‘yinchi niki</span>
+            <input id="soloNick" type="text" placeholder="Masalan: ShadowUZ" />
+          </label>
+          <label class="field">
+            <span>Telegram / aloqa</span>
+            <input id="soloContact" type="text" placeholder="@username" />
+          </label>
+        </div>
+
+        <div id="formError" class="form-error hidden"></div>
+
+        <button id="submitRegBtn" type="submit" class="primary-btn">
+          TASDIQLASH
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="adminModal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Admin panel</h2>
+        <button class="close-btn" data-close="adminModal">&times;</button>
+      </div>
+
+      <div id="adminLockView">
+        <p class="muted">Jamoalarni o‘chirish va boshqarish uchun admin parolini kiriting.</p>
+        <div class="form-stack">
+          <input id="adminPinInput" type="password" class="search-input" placeholder="Admin parol" />
+          <button id="adminLoginBtn" type="button" class="primary-btn">KIRISH</button>
+          <div id="adminError" class="form-error hidden"></div>
+        </div>
+      </div>
+
+      <div id="adminPanelView" class="hidden">
+        <p class="muted">Jamoa yoki solo o‘yinchini o‘chirsangiz, o‘sha foydalanuvchida ro‘yxatdan o‘tish tugmasi darhol qayta yoqiladi.</p>
+        <div class="admin-section">
+          <h3>Band slotlar</h3>
+          <div id="adminTeamsList" class="admin-list"></div>
+        </div>
+        <div class="admin-section">
+          <h3>Solo o‘yinchilar</h3>
+          <div id="adminSoloList" class="admin-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
